@@ -490,7 +490,7 @@ function animateCount(target) {
 
 // Update Goal Progress fill bar and percentage text
 function updateGoalProgress(count) {
-    const target = 100000;
+    const target = 300000;
     const pct = Math.min(100, (count / target) * 100);
     
     if (goalPercentText) {
@@ -501,8 +501,8 @@ function updateGoalProgress(count) {
     }
     if (goalTargetText) {
         goalTargetText.textContent = currentLanguage === 'en'
-            ? `Campaign Target: 1,00,000 Pledges`
-            : `अभियान लक्ष्य: 1,00,000 संकल्प`;
+            ? `Campaign Target: 3,00,000 Pledges`
+            : `अभियान लक्ष्य: 3,00,000 संकल्प`;
     }
 }
 
