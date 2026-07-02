@@ -88,16 +88,19 @@ body {
     gap: 10px;
 }
 
-.logo-wrapper {
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
+.logo-wrapper{
+    width:80px;
+    height:80px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-shrink:0;
 }
 
-.police-logo {
-    width: 100%;
-    height: 100%;
-    filter: drop-shadow(0px 2px 4px rgba(15, 43, 91, 0.15));
+.header-logo{
+    width:100%;
+    height:100%;
+    object-fit:contain;
 }
 
 .title-wrapper {
@@ -962,10 +965,11 @@ select.form-control {
    ========================================== */
 
 /* Three logos layout in header */
+/* Single centered logo */
 .logos-row {
     display: flex;
+    justify-content: center;
     align-items: center;
-    gap: 8px;
 }
 
 @media (max-width: 620px) {

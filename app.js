@@ -787,7 +787,7 @@ async function generateCertificate(name, certId, district, village) {
     const locText = village !== 'N/A' ? `${village}, ${district}` : `${district}`;
     ctx.fillStyle = '#1E293B';
     ctx.font = 'bold 16px "Noto Sans Devanagari", "Noto Sans", sans-serif';
-    ctx.fillText(`resident of : ${locText}`, w / 2, 395);
+    ctx.fillText(`Resident of : ${locText}`, w / 2, 395);
 
     // 9. Core Pledge Completion Body text
     ctx.fillStyle = '#475569';
@@ -817,28 +817,56 @@ async function generateCertificate(name, certId, district, village) {
     ctx.fillText(`Status: VERIFIED / सत्यापित`, 65, 730);
 
     // 11. Right: Signature Block & Seal (Placeholder until approved)
-    ctx.strokeStyle = '#94A3B8';
-    ctx.setLineDash([4, 4]);
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(w - 300, 600, 235, 75);
-    ctx.setLineDash([]); // Reset
-    
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#94A3B8';
-    ctx.font = 'bold 12px "Noto Sans", sans-serif';
-    ctx.fillText('AUTHORIZED SIGNATURE', w - 182, 632);
-    ctx.font = 'normal 11px "Noto Sans Devanagari", "Noto Sans", sans-serif';
-    ctx.fillText('(Pending Official Launch Approval)', w - 182, 650);
+    // Reset
+    const officialLogo = new Image();
+officialLogo.src = "assets/mppolicelogo.png";
 
-    ctx.textAlign = 'right';
+await new Promise((resolve) => {
+
+    if (officialLogo.complete) {
+
+        ctx.drawImage(
+            officialLogo,
+            w - 235,
+            610,
+            95,
+            95
+        );
+
+        resolve();
+
+    } else {
+
+        officialLogo.onload = () => {
+
+            ctx.drawImage(
+                officialLogo,
+                w - 235,
+                610,
+                95,
+                95
+            );
+
+            resolve();
+
+        };
+
+        officialLogo.onerror = () => resolve();
+
+    }
+
+});
+    
+
+    ctx.textAlign = 'center';
     ctx.font = 'normal 14px "Noto Sans Devanagari", "Noto Sans", sans-serif';
     ctx.fillStyle = '#475569';
-    ctx.fillText('Superintendent of Police', w - 65, 695);
-    ctx.fillText('District Balaghat (M.P.)', w - 65, 715);
-    ctx.fillText('पुलिस अधीक्षक, जिला बालाघाट (म.प्र.)', w - 65, 735);
+    ctx.fillText('Superintendent of Police', w - 188, 720);
+    ctx.fillText('District Balaghat (M.P.)', w - 188, 740);
+    ctx.fillText('पुलिस अधीक्षक, जिला बालाघाट (म.प्र.)', w - 188, 760);
 
     // Draw Stamp
-    drawOfficialStamp(ctx, w - 320, 680);
+   
 
     // 12. Center-Bottom: Verification QR Code
     // First, generate QR in the invisible container
